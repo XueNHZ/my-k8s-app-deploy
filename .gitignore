@@ -2,3 +2,26 @@
 .env.*
 !.env.example
 rendered/
+
+# ---- 本地凭据目录 ----
+/local/
+/secrets/
+
+# ---- 本地渲染/覆盖文件（可能含真实地址或凭据）----
+*.rendered.yaml
+*.rendered.yml
+*.local.yaml
+*.local.yml
+application.rendered.yaml
+values.local.yaml
+
+# ---- 其他敏感文件 ----
+*.key
+*.pem
+*.p12
+*.token
+kubeconfig
+kubeconfig.*
+
+# 注意：不要写 `values.yaml` 或 `*.yaml` 这种过宽规则，
+# 否则会把 charts/my-app/values.yaml 等 ArgoCD 需要的文件也忽略掉
